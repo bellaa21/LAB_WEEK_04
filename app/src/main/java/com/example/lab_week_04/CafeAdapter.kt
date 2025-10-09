@@ -11,13 +11,22 @@ val TABS_FIXED = listOf(
     R.string.janjijiwa_title,
     R.string.kopikenangan_title,
 )
-class CafeAdapter(fragmentManager: FragmentManager, lifecycle: Lifecycle) :
-    FragmentStateAdapter(fragmentManager, lifecycle) {
+
+val TABS_DESC = listOf(
+    R.string.starbucks_desc,
+    R.string.janjijiwa_desc,
+    R.string.kopikenangan_desc,
+)
+class CafeAdapter(fragmentManager: FragmentManager, lifecycle: Lifecycle,private val res: Resources) :
+    FragmentStateAdapter(fragmentManager, lifecycle)  {
+
     override fun getItemCount(): Int {
         return TABS_FIXED.size
+
     }
     override fun createFragment(position: Int): Fragment
     {
-        return CafeDetailFragment()
+        val content = res.getString(TABS_DESC[position])
+        return CafeDetailFragment.newInstance(content)
     }
 }
